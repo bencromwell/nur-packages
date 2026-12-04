@@ -8,8 +8,8 @@ let
   commit = "156ab8b9a7898776b0ec4e7ce61c4981b6497664";
 in
 (buildGoModule {
-  name = "sshush";
-  version = version;
+  pname = "sshush";
+  inherit version;
 
   src = fetchFromGitHub {
     owner = "bencromwell";
@@ -30,6 +30,6 @@ in
     description = "SSH config management from YAML files, with groups";
     homepage = "https://github.com/bencromwell/sshush";
     license = licenses.mit;
-    maintainers = with maintainers; [bencromwell];
+    maintainers = [ ];
   };
 })

@@ -41,6 +41,6 @@ in
     description = "CLI for sprucing up your local git, cleans out branches that have been merged upstream";
     homepage = "https://github.com/bencromwell/git-spruce";
     license = licenses.mit;
-    maintainers = with maintainers; [bencromwell];
+    maintainers = [ ];
   };
 })
