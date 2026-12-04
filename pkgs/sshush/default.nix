@@ -31,5 +31,6 @@ in
     homepage = "https://github.com/bencromwell/sshush";
     license = licenses.mit;
     maintainers = [ ];
+    mainProgram = "sshush";
   };
 })
