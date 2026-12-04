@@ -42,5 +42,6 @@ in
     homepage = "https://github.com/bencromwell/git-spruce";
     license = licenses.mit;
     maintainers = [ ];
+    mainProgram = "git-spruce";
   };
 })
