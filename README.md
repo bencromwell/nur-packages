@@ -1,8 +1,8 @@
-# nur
+# nur-packages
 
 **My personal [NUR](https://github.com/nix-community/NUR) repository**
 
-[![Build and populate cache](https://github.com/bencromwell/nur/workflows/Build%20and%20populate%20cache/badge.svg)](https://github.com/bencromwell/nur/actions/workflows/build.yml)
+[![Build and populate cache](https://github.com/bencromwell/nur-packages/workflows/Build%20and%20populate%20cache/badge.svg)](https://github.com/bencromwell/nur-packages/actions/workflows/build.yml)
 [![Cachix Cache](https://img.shields.io/badge/cachix-bencromwell-blue.svg)](https://bencromwell.cachix.org)
 
 This repo is not registered in the community NUR yet, so the
@@ -14,7 +14,7 @@ directly as a flake input:
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     nur = {
-      url = "github:bencromwell/nur";
+      url = "github:bencromwell/nur-packages";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -42,7 +42,7 @@ Without flakes, import the repo directly (uses the top-level `default.nix`):
 # configuration.nix
 { pkgs, ... }:
 let
-  nur = import (builtins.fetchTarball "https://github.com/bencromwell/nur/archive/main.tar.gz") { inherit pkgs; };
+  nur = import (builtins.fetchTarball "https://github.com/bencromwell/nur-packages/archive/main.tar.gz") { inherit pkgs; };
 in
 {
   environment.systemPackages = [ nur.sshush ];
@@ -53,7 +53,7 @@ or as a nixpkgs overlay via the top-level [overlay.nix](./overlay.nix):
 
 ```nix
 nixpkgs.overlays = [
-  (import ((builtins.fetchTarball "https://github.com/bencromwell/nur/archive/main.tar.gz") + "/overlay.nix"))
+  (import ((builtins.fetchTarball "https://github.com/bencromwell/nur-packages/archive/main.tar.gz") + "/overlay.nix"))
 ];
 # then: environment.systemPackages = [ pkgs.sshush ];
 ```
